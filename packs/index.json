@@ -1,0 +1,29 @@
+{
+  "format": "ai-laoshi-pack-index",
+  "version": 1,
+  "packs": [
+    {
+      "id": "prob-ch01-events-probability",
+      "rev": 1,
+      "title": "概率论 · 第一章 随机事件与概率",
+      "file": "prob-ch01-events-probability.ai-laoshi.json",
+      "license": "CC-BY-4.0",
+      "rights": "original",
+      "author": "艾老师教研整理",
+      "profile": {
+        "school": "通用高校（理工/经管类）",
+        "textbook": "开放课程大纲自编讲义（不绑定闭源教材）",
+        "assessment": "calculator_banned",
+        "target_score": "85-95",
+        "hours": 6
+      },
+      "docs": 5,
+      "sections": 5,
+      "drills": 5,
+      "lessons": 5,
+      "chars": 4113,
+      "bytes": 111726,
+      "sha256": "faeebe5065b86becae711c755231a8f87d233bf08ee6a21d448d20b1f1aea089"
+    }
+  ]
+}
