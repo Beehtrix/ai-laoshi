@@ -1,0 +1,94 @@
+[
+  {
+    "id": "exc-1",
+    "docId": "fixture-cpi",
+    "docTitle": "第二章",
+    "chunkId": "fixture-cpi:c0",
+    "text": "消费者价格指数比较一篮子商品",
+    "paragraphNo": 1,
+    "anchor": {
+      "notebookId": "demo-legacy-221",
+      "sourceId": "fixture-cpi",
+      "revisionId": "rev-7d2d7df1d6de09bd",
+      "start": 0,
+      "end": 14,
+      "quote": "消费者价格指数比较一篮子商品"
+    },
+    "createdAt": 1798000000001,
+    "seq": 2,
+    "notebookId": "demo-legacy-221",
+    "revisionId": "rev-7d2d7df1d6de09bd",
+    "revisionNo": 1,
+    "revisionTitle": "第二章",
+    "sourceRef": {
+      "notebookId": "demo-legacy-221",
+      "sourceId": "fixture-cpi",
+      "docTitle": "第二章",
+      "docType": "txt",
+      "revisionId": "rev-7d2d7df1d6de09bd",
+      "revisionNo": 1,
+      "chunkId": "fixture-cpi:c0",
+      "paragraphNo": 1,
+      "locator": "第二章",
+      "anchor": {
+        "notebookId": "demo-legacy-221",
+        "sourceId": "fixture-cpi",
+        "revisionId": "rev-7d2d7df1d6de09bd",
+        "start": 0,
+        "end": 14,
+        "quote": "消费者价格指数比较一篮子商品"
+      },
+      "quote": "消费者价格指数比较一篮子商品",
+      "snapshotText": "消费者价格指数比较一篮子商品",
+      "capturedAt": 1798000000001
+    },
+    "origin": "selection",
+    "provenance": "excerpt"
+  },
+  {
+    "id": "exc-0",
+    "docId": "fixture-gdp",
+    "docTitle": "第一章",
+    "chunkId": "fixture-gdp:c0",
+    "text": "二手房买卖只是资产所有权转移",
+    "paragraphNo": 1,
+    "anchor": {
+      "notebookId": "demo-legacy-221",
+      "sourceId": "fixture-gdp",
+      "revisionId": "rev-88d69edd6123ae31",
+      "start": 0,
+      "end": 14,
+      "quote": "二手房买卖只是资产所有权转移"
+    },
+    "createdAt": 1798000000000,
+    "seq": 1,
+    "notebookId": "demo-legacy-221",
+    "revisionId": "rev-88d69edd6123ae31",
+    "revisionNo": 1,
+    "revisionTitle": "第一章",
+    "sourceRef": {
+      "notebookId": "demo-legacy-221",
+      "sourceId": "fixture-gdp",
+      "docTitle": "第一章",
+      "docType": "txt",
+      "revisionId": "rev-88d69edd6123ae31",
+      "revisionNo": 1,
+      "chunkId": "fixture-gdp:c0",
+      "paragraphNo": 1,
+      "locator": "第一章",
+      "anchor": {
+        "notebookId": "demo-legacy-221",
+        "sourceId": "fixture-gdp",
+        "revisionId": "rev-88d69edd6123ae31",
+        "start": 0,
+        "end": 14,
+        "quote": "二手房买卖只是资产所有权转移"
+      },
+      "quote": "二手房买卖只是资产所有权转移",
+      "snapshotText": "二手房买卖只是资产所有权转移",
+      "capturedAt": 1798000000000
+    },
+    "origin": "selection",
+    "provenance": "excerpt"
+  }
+]

@@ -1,0 +1,192 @@
+{
+  "notebook": {
+    "id": "demo-legacy-221",
+    "name": "核算笔记",
+    "isDefault": false,
+    "allowDemoSeed": false,
+    "createdAt": 1798000000000,
+    "updatedAt": 1798000000000
+  },
+  "workspace": {
+    "themePref": null,
+    "checkedDocIds": [
+      "fixture-gdp",
+      "fixture-cpi"
+    ],
+    "readRanges": [],
+    "tabs": [
+      {
+        "id": "tab-qa",
+        "kind": "qa",
+        "pinned": false
+      },
+      {
+        "id": "tab-notes",
+        "kind": "notes",
+        "pinned": false
+      }
+    ],
+    "activeTabId": "tab-qa",
+    "tabStates": {},
+    "closedTabs": [],
+    "layout": {
+      "leftW": null,
+      "rightW": null
+    },
+    "panels": {
+      "left": true,
+      "right": true,
+      "focus": false
+    },
+    "readerFontPx": 17,
+    "qaTurns": [],
+    "qaDraft": "",
+    "qaMode": "brief",
+    "cards": [],
+    "excerpts": [],
+    "notes": [
+      {
+        "id": "note-fixture-gdp",
+        "title": "复盘第一章",
+        "body": "二手房买卖只是资产所有权转移，不计入当期生产。中介费属于本期服务，计入国内生产总值。",
+        "createdAt": 1798000000000,
+        "updatedAt": 1798000000000
+      },
+      {
+        "id": "note-fixture-cpi",
+        "title": "复盘第二章",
+        "body": "消费者价格指数比较一篮子商品和服务的价格变化。",
+        "createdAt": 1798000000000,
+        "updatedAt": 1798000000000
+      }
+    ],
+    "activeNoteId": "note-fixture-gdp",
+    "outline": null,
+    "compare": null,
+    "lecture": null,
+    "discovery": {
+      "queryDraft": "",
+      "externalRequest": null,
+      "progress": {},
+      "activeCandidateId": null
+    },
+    "reports": [],
+    "activeReportId": null,
+    "handouts": [],
+    "activeHandoutId": null,
+    "infographics": [],
+    "activeInfographicId": null,
+    "handoutJobs": [],
+    "handoutTempCopies": [],
+    "videoOverviews": [],
+    "activeVideoId": null,
+    "controlledExercises": [],
+    "activeExerciseId": null,
+    "quizAttempts": [],
+    "tasks": [],
+    "artifacts": [],
+    "derived": {},
+    "seededAt": null,
+    "preset": null,
+    "sourceTree": {
+      "v": 1,
+      "folders": [
+        {
+          "id": "s0",
+          "name": "国民核算",
+          "parentId": null
+        }
+      ],
+      "place": {
+        "fixture-gdp": "s0"
+      },
+      "closed": []
+    },
+    "checkedNoteIds": [
+      "note-fixture-gdp"
+    ],
+    "qaContext": [
+      {
+        "kind": "quote",
+        "id": "q",
+        "label": "选择",
+        "origin": "source",
+        "text": "二手房买卖只是资产所有权转移，不",
+        "anchor": {
+          "notebookId": "demo-legacy-221",
+          "sourceId": "fixture-gdp",
+          "revisionId": "rev-88d69edd6123ae31",
+          "start": 0,
+          "end": 16,
+          "quote": "二手房买卖只是资产所有权转移，不"
+        }
+      }
+    ]
+  },
+  "docs": [
+    {
+      "readerText": "二手房买卖只是资产所有权转移，不计入当期生产。中介费属于本期服务，计入国内生产总值。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "二手房买卖只是资产所有权转移，不计入当期生产。中介费属于本期服务，计入国内生产总值。",
+          "start": 0,
+          "end": 42
+        }
+      ],
+      "rawText": "二手房买卖只是资产所有权转移，不计入当期生产。中介费属于本期服务，计入国内生产总值。",
+      "pipeline": 2,
+      "id": "fixture-gdp",
+      "title": "第一章",
+      "source": "user",
+      "size": 126,
+      "type": "txt",
+      "addedAt": 1798000000000,
+      "charCount": 42,
+      "chunkCount": 1
+    },
+    {
+      "readerText": "消费者价格指数比较一篮子商品和服务的价格变化。",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "消费者价格指数比较一篮子商品和服务的价格变化。",
+          "start": 0,
+          "end": 23
+        }
+      ],
+      "rawText": "消费者价格指数比较一篮子商品和服务的价格变化。",
+      "pipeline": 2,
+      "id": "fixture-cpi",
+      "title": "第二章",
+      "source": "user",
+      "size": 69,
+      "type": "txt",
+      "addedAt": 1798000000000,
+      "charCount": 23,
+      "chunkCount": 1
+    }
+  ],
+  "chunks": [
+    {
+      "id": "fixture-gdp:c0",
+      "order": 0,
+      "docId": "fixture-gdp",
+      "heading": "第一章",
+      "start": 0,
+      "end": 42,
+      "text": "二手房买卖只是资产所有权转移，不计入当期生产。中介费属于本期服务，计入国内生产总值。",
+      "terms": []
+    },
+    {
+      "id": "fixture-cpi:c0",
+      "order": 0,
+      "docId": "fixture-cpi",
+      "heading": "第二章",
+      "start": 0,
+      "end": 23,
+      "text": "消费者价格指数比较一篮子商品和服务的价格变化。",
+      "terms": []
+    }
+  ]
+}

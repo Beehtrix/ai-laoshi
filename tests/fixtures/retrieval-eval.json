@@ -1,0 +1,112 @@
+{
+ "note": "自拟样本。每份资料 = 主文件 + 同名 _extra 干扰段（gdp、money），prob 无干扰段。检索范围为三份全选。",
+ "baseline": {
+  "current": "14/23",
+  "withQueryCleaningAndHeadingExpansion": "20/23"
+ },
+ "cases": [
+  {
+   "question": "GDP的生产法、收入法和支出法分别怎么算？为什么二手房交易本身不计入GDP，但中介费要计入？",
+   "expectedHeadings": [
+    "方法一：生产法",
+    "方法二：收入法",
+    "方法三：支出法",
+    "2.9 二手交易与中介费"
+   ]
+  },
+  {
+   "question": "收入法由哪四项构成？",
+   "expectedHeadings": [
+    "方法二：收入法"
+   ]
+  },
+  {
+   "question": "三种核算方法分别是什么公式？",
+   "expectedHeadings": [
+    "方法一：生产法",
+    "方法二：收入法",
+    "方法三：支出法"
+   ]
+  },
+  {
+   "question": "商业银行超额准备金率上升时，货币乘数和货币供给会怎么变？",
+   "expectedHeadings": [
+    "9.3 货币乘数"
+   ]
+  },
+  {
+   "question": "基础货币由哪两部分构成？",
+   "expectedHeadings": [
+    "9.1 基础货币"
+   ]
+  },
+  {
+   "question": "影响货币乘数的因素有哪些？",
+   "expectedHeadings": [
+    "9.3 货币乘数"
+   ]
+  },
+  {
+   "question": "推绳子难题是什么意思？",
+   "expectedHeadings": [
+    "9.4 推绳子难题"
+   ]
+  },
+  {
+   "question": "为什么家务劳动不算GDP？",
+   "expectedHeadings": [
+    "2.2 生产边界"
+   ]
+  },
+  {
+   "question": "期末库存降了，存货变动怎么算进GDP？",
+   "expectedHeadings": [
+    "2.7 例题二：存货变动怎么算"
+   ]
+  },
+  {
+   "question": "国民总收入和国内生产总值是什么关系？",
+   "expectedHeadings": [
+    "2.8 例题三：国民总收入"
+   ]
+  },
+  {
+   "question": "独立和不相关有什么区别？",
+   "expectedHeadings": [
+    "协方差与相关系数"
+   ]
+  },
+  {
+   "question": "期望和方差的线性性质是什么？",
+   "expectedHeadings": [
+    "期望与方差"
+   ]
+  },
+  {
+   "question": "泊松分布的方差是多少？",
+   "expectedHeadings": [
+    "离散分布"
+   ]
+  },
+  {
+   "question": "生产税净额和营业盈余分别是什么？",
+   "expectedHeadings": [
+    "3.13 生产税净额",
+    "3.14 营业盈余"
+   ]
+  },
+  {
+   "question": "自己住自己的房子算不算GDP？",
+   "expectedHeadings": [
+    "2.2 生产边界",
+    "3.9 居民消费支出"
+   ]
+  },
+  {
+   "question": "央行买国债会怎么影响基础货币？",
+   "expectedHeadings": [
+    "9.8 公开市场操作"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,112 @@
+# 艾老师（Teacher Ai）
+
+**看懂了，一做就错？**
+
+把一门课蒸馏成一位老师。左边是讲义，中间是导师带练，右边随时可以问 AI。
+
+<p align="center">
+  <a href="https://ynugyz.github.io/ai-laoshi/">
+    <img src="https://img.shields.io/badge/%E7%82%B9%E5%BC%80%E5%B0%B1%E8%83%BD%E7%94%A8-%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-2B62D0?style=for-the-badge" alt="点开就能用 · 在线体验" height="44" />
+  </a>
+</p>
+
+> 在线入口：[https://ynugyz.github.io/ai-laoshi/](https://ynugyz.github.io/ai-laoshi/) ｜ [English README](./README.en.md)
+
+## 它做什么
+
+1. **合上书做题**。选完章节先不翻讲义，直接做母题；填空题接受等价写法，数值题接受分数、小数和百分数。
+2. **答错被追问思路**。填错时不直接甩答案，而是对照教案里的常见错因反问你「你刚才是怎么想的」，帮你定位卡壳的那一步。
+3. **换一道题验证你会不会**。看懂题解不算过关，换一道变式题独立做对，才算把这一节拿下。
+
+这个项目开源的是「教室」，也就是网页使用端和课程包造课工具链。经过反复精校的课程包可以闭源独立维护，两边共用同一套开放的 `ai-laoshi-pack` v2 课程包格式。
+
+## 先把边界说清楚
+
+- **现在只有一门示范课**。仓库里目前只有「概率论 · 第一章 随机事件与概率」，共 5 节、30 道题（14 道多空、6 道数值、7 道单选、2 道填空、1 道开放题），用来跑通整套学习与校验流程。
+- **核心带练不用填模型 Key**。讲义阅读、做题、判分、错因反馈、追问和换题验证全部在浏览器本地运行。模型 Key 是可选项，只用于右侧自由问答（当前支持 DeepSeek 和 OpenAI，整段返回；不填 Key 时右侧提供本地原文检索）。
+- **没有后端，数据只留在本机**。这是一个纯静态前端站点，不设账号，不采集数据。你填写的 Key 和学习记录只保存在当前浏览器本地（不是加密保险库，建议不要在共享设备上保存 Key；清除浏览器数据会丢失本地进度）。在「设置 → 隐私」里可以随时清除密钥或导出本地错题统计。
+- **错因还没有经过真实学生数据检验**。示范课里的 10 条错因目前完全按教学经验编写（状态均为 `pending`），后续需要靠真实做题反馈去修订和淘汰。
+
+## 把你们学校这门课做成课程包，署你的名
+
+一门课做进一份单文件 JSON，过掉校验就能在艾老师里直接开练。课程包里保留 `authors` 和 `contributors` 署名，会在课程目录和包内元数据中完整展示。
+
+想把你学过的硬核课程做成开放课程包，或者帮忙修代码和补题，请直接看：
+
+- [贡献指南（CONTRIBUTING.md）](./CONTRIBUTING.md)
+- [新手可领任务](https://github.com/ynugyz/ai-laoshi/labels/good%20first%20issue)
+- [课程包格式 v2 全文](./docs/pack-format-v2.md)
+
+## 本地运行
+
+需要 Node.js（推荐 Node 24 / npm 11）。运行浏览器测试需要本机安装 Chrome 或 Chromium。
+
+```sh
+git clone https://github.com/ynugyz/ai-laoshi.git
+cd ai-laoshi
+npm ci --ignore-scripts --no-audit --no-fund
+
+# 校验 packs/ 下的课程包并启动开发服务器（默认监听 127.0.0.1）
+npm run dev
+```
+
+构建静态产物并在本机预览（不要用 `file://` 直接双击打开 `dist/index.html`）：
+
+```sh
+npm run build
+python3 -m http.server 8090 --bind 127.0.0.1 --directory dist
+# 或者使用 Vite 预览
+npm run preview
+```
+
+常用校验与测试命令：
+
+```sh
+# 只校验课程包格式、许可门禁和数值验算（不写文件）
+npm run validate-pack
+
+# TypeScript 类型检查
+npm run typecheck
+
+# 公开版单元测试（课程包转换、填空等价、隐私边界、错因追问）
+npm test
+
+# 亮暗双主题配色对比度检查
+npm run check:contrast
+
+# 浏览器端到端回归（含根路径、子路径、填空等价）
+npm run test:browser
+
+# 串联构建、单测、浏览器回归和追问回归
+npm run verify
+```
+
+## 目录结构
+
+```text
+.
+├── packs/                 # ai-laoshi-pack v2 课程包源 JSON
+│   └── prob-ch01-events-probability.ptpack.json
+├── public/packs/          # 构建脚本生成的静态课包（.ai-laoshi.json）与目录索引（index.json）
+├── scripts/
+│   ├── build-ptpacks.mjs  # 批量校验 packs/ 并输出到 public/packs/
+│   └── ptpack2.mjs        # 单文件 v2 课程包转换与回读脚本
+├── src/
+│   ├── App.tsx            # 应用主入口与三栏布局编排
+│   ├── components/        # 讲义阅读、导师带练、课程目录筛选、问答与笔记组件
+│   ├── lib/               # 课程包校验/转换（ptpack.ts）、判分（numeric.ts/cloze.ts）、追问与隐私（reflect.ts/modelLocal.ts）
+│   ├── state/             # 前端状态管理（XunyeContext.tsx）
+│   └── styles/            # 样式与响应式规则（含 xunye-style.css）
+├── tests/
+│   ├── public/            # 公开版单元与浏览器回归测试（npm test / npm run test:browser）
+│   └── check-contrast.mjs # 对比度检查脚本
+├── index.html
+├── package.json
+└── vite.config.ts
+```
+
+## 许可证
+
+- **示范课程包**：`packs/prob-ch01-events-probability.ptpack.json` 采用 `CC-BY-4.0` 许可，大纲为自编通行章节，转载与修改须保留署名并说明改动。
+- **社区课程包门禁**：合入本仓库的课程包仅接受允许再分发的开放许可（`MIT`、`CC-BY-4.0`、`CC0-1.0`、`Apache-2.0`），大纲来源同样不接受含 `NC` 或 `SA` 限制的内容。
+- **项目源码**：MIT，见仓库根目录的 [LICENSE](./LICENSE)。

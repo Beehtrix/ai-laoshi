@@ -1,0 +1,424 @@
+/* 两种视图共享标题。保留编辑器实例、选区和撤销记录。 */
+.notes-page[data-ink-view] > :is(.notes-toolbar, .note-editor-notice, .note-writing, .note-sheet, .note-footer) {
+  display: none;
+}
+/* 平板竖屏的文字抽屉只有 340px，展开纸张后再给触笔留出整页宽度。 */
+@media (min-width: 601px) {
+  .drawer-left:has(.coach-left-notes:not([hidden]) .ink-pad) {
+    width: min(772px, calc(100vw - 16px));
+  }
+}
+.notes-page, .drill-ink, .ink-dialog {
+  --ink-paper: #FCFBF8;
+  --ink-dot: rgba(112, 100, 71, .13);
+  --ink-light: rgba(95, 142, 207, .17);
+  --ink-glass: #f0f5fc;
+}
+[data-theme="dark"] :is(.notes-page, .drill-ink, .ink-dialog) {
+  --ink-paper: #202326;
+  --ink-dot: rgba(235, 231, 218, .12);
+  --ink-light: rgba(126, 171, 236, .22);
+  --ink-glass: #313d50;
+}
+.ink-switch, .ink-pens, .ink-guard, .ink-prompt, .ink-actions, .ink-tools {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.ink-switch, .ink-pens {
+  border-radius: 999px;
+  padding: 3px;
+  background: color-mix(in srgb, var(--surface-sunken) 74%, transparent);
+  gap: 2px;
+}
+.ink-switch { margin-inline: 8px 5px; }
+.ink-switch button, .ink-pad button {
+  border: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink-2);
+  min-height: 32px;
+  padding: 0 11px;
+  background: transparent;
+  touch-action: manipulation;
+}
+.ink-switch button[aria-pressed="true"], .ink-pens button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 1px 7px rgb(40 44 65 / 6%), 0 0 14px var(--ink-light);
+}
+.ink-switch i { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+.ink-prompt {
+  margin: 0 14px 6px;
+  padding: 6px 12px;
+  border-radius: 16px;
+  flex-wrap: wrap;
+  gap: 6px;
+  background: var(--ink-glass);
+  color: var(--ink-2);
+  font-size: 13px;
+}
+.ink-dialog {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+  background: transparent;
+}
+.ink-dialog:not([open]) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: static;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+}
+.ink-dialog:not([open]) .ink-stem-bar { display: none; }
+.ink-dialog:modal {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: var(--ink-paper);
+  color: var(--ink);
+  container: note / inline-size;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  overflow: hidden;
+}
+.ink-dialog::backdrop {
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+}
+.ink-dialog:modal .ink-pad {
+  flex: 1;
+  min-height: 0;
+  padding-inline: clamp(12px, 2vw, 24px);
+}
+.ink-dialog:modal .ink-tools {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 8px 0;
+}
+.ink-dialog:modal .ink-scroll {
+  flex: 1;
+  min-height: 0;
+}
+.ink-dialog:modal .ink-actions {
+  flex-wrap: nowrap;
+  padding-block: 8px 10px;
+}
+.ink-pad {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-inline: 18px;
+}
+.ink-tools { gap: 3px; padding: 4px 0 10px; overflow-x: auto; scrollbar-width: none; }
+.ink-tools button { padding: 0 7px; min-width: 34px; min-height: 34px; }
+.ink-tools button[aria-label$="手写"] { font-size: 21px; }
+.ink-tools .ink-reset {
+  flex: none;
+  padding-inline: 10px;
+  background: var(--ink-glass);
+  color: var(--accent);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.ink-pens { margin-right: 6px; }
+.ink-pens span { width: 13px; height: 13px; border-radius: 50%; }
+.ink-pens [data-ink-tool="accent"] span { width: 16px; height: 16px; }
+.ink-pens [data-ink-tool="hl"] span { width: 14px; height: 16px; border-radius: 4px; transform: skew(-12deg); }
+.ink-tools .ink-guard { margin-left: auto; padding: 0 9px; }
+.ink-tools .ink-expand {
+  background: var(--ink-glass);
+  color: var(--accent);
+  padding: 0 11px;
+  font-weight: 500;
+}
+.ink-guard i { display: block; width: 24px; border-radius: 999px; padding: 3px; background: var(--control); }
+.ink-guard i::before { content: ""; display: block; width: 10px; height: 10px; border-radius: 50%; background: white; }
+.ink-guard[aria-checked="true"] i { background: var(--accent); }
+.ink-guard[aria-checked="true"] i::before { transform: translateX(8px); }
+.ink-scroll {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden auto;
+  overflow-anchor: none;
+  scroll-behavior: auto;
+  overscroll-behavior: none;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface-sunken);
+  scrollbar-width: thin;
+}
+.ink-paper {
+  position: relative;
+  /* 纸面永久锁定 touch-action: none，由组件自管滚纸与防误触，杜绝系统竖笔抢滚。 */
+  overflow: clip;
+  width: 100%;
+  background: var(--ink-paper) radial-gradient(circle, var(--ink-dot) .8px, transparent 1px) 0 0 / 22px 22px;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  cursor: crosshair;
+}
+.ink-paper canvas { position: absolute; inset: 0 auto auto 0; display: block; }
+.ink-box {
+  position: absolute;
+  pointer-events: none;
+  border: 1px dashed var(--accent);
+  background: var(--ink-light);
+  border-radius: 4px;
+}
+.ink-range {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.ink-range button { padding: 0 10px; font-size: 12px; }
+.ink-range button[aria-pressed="true"] { background: var(--ink-glass); box-shadow: 0 0 10px var(--ink-light); }
+.ink-range .ink-range-confirm { background: var(--ink-glass); color: var(--accent); font-weight: 500; }
+.ink-notice {
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: var(--ink-glass);
+  color: var(--ink-2);
+  font-size: 12px;
+  line-height: 1.5;
+  flex: none;
+}
+.ink-notice--alert {
+  background: var(--weak-soft, var(--ink-glass));
+  color: var(--weak, var(--ink));
+}
+.ink-debug {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgb(18 21 26 / 88%);
+  color: #e6edf3;
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace);
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+.ink-debug-text {
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  white-space: pre;
+  scrollbar-width: none;
+}
+.ink-pad .ink-debug-copy {
+  flex: none;
+  min-inline-size: 24px;
+  min-block-size: 24px;
+  min-height: 24px;
+  padding: 0 8px;
+  border: 1px solid rgb(230 237 243 / 24%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 10%);
+  color: #f0f6fc;
+  font-family: inherit;
+  font-size: 11px;
+}
+.ink-pad .ink-debug-copy[data-copied] {
+  border-color: #56d364;
+  color: #7ee787;
+}
+.ink-pad .ink-debug-copy[data-failed] {
+  border-color: #f85149;
+  color: #ffa198;
+}
+.ink-debug-tip {
+  flex: none;
+  font-size: 11px;
+  color: #7ee787;
+  opacity: 0;
+  transition: opacity .15s;
+}
+.ink-debug-tip[data-visible] {
+  opacity: 1;
+}
+.ink-debug-tip[data-error] {
+  color: #ffa198;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-debug-tip { transition: none; }
+}
+.ink-stem-bar {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  max-height: 25dvh;
+  margin: 0 0 8px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  overflow: hidden;
+}
+.ink-stem-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex: none;
+}
+.ink-stem-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.ink-pad .ink-stem-toggle {
+  min-height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: var(--accent);
+}
+.ink-stem-body {
+  margin-top: 4px;
+  overflow-y: auto;
+  min-height: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.ink-hint { position: absolute; top: 28px; left: 28px; pointer-events: none; font-size: 14px; color: var(--ink-3); }
+.ink-paper:active .ink-hint { visibility: hidden; }
+.ink-actions { justify-content: flex-end; gap: 6px; padding-block: 10px 14px; }
+.ink-actions button { min-height: 36px; }
+.ink-actions [data-ink-ai] { background: var(--ink-glass); color: var(--accent); padding-inline: 16px; }
+.ink-pad button:disabled { opacity: .48; }
+@media (hover: hover) {
+  .ink-pad button:not(:disabled):hover, .ink-switch button:hover { background: var(--surface-hover); color: var(--ink); }
+}
+@container note (max-width: 520px) {
+  .notes-page .note-heading { padding-inline: 13px 6px; }
+  .notes-page .note-title { font-size: 17px; }
+  .ink-pad { padding-inline: 10px; }
+  .ink-switch { margin-inline: 3px; }
+  .ink-switch button, .ink-tools .ink-guard, .ink-actions button { padding-inline: 8px; font-size: 12px; }
+  .ink-tools, .ink-actions { gap: 2px; }
+  .ink-actions [data-ink-png] span { display: none; }
+  .ink-actions [data-ink-png]::after { content: "PNG"; }
+  .ink-actions [data-ink-png] { min-width: 38px; }
+  .notes-page .note-status { position: absolute; top: auto; right: 12px; z-index: 3; background: var(--surface); padding: 4px 8px; border-radius: 12px; pointer-events: none; }
+  .notes-page .note-status:not([data-error="true"]) { display: none; }
+}
+/* 复位出现前后行高相同，窄左栏和竖屏不会因按钮重新换行而挤动纸张。 */
+@container note (max-width: 484px) {
+  .ink-tools {
+    display: grid;
+    grid-template-columns: auto 1fr 34px 34px;
+    row-gap: 4px;
+  }
+  .ink-tools .ink-pens { grid-column: 1 / 3; justify-self: start; }
+  .ink-tools .ink-reset { grid-area: 2 / 1; justify-self: start; }
+  .ink-tools .ink-guard { grid-area: 2 / 2; justify-self: end; }
+  .ink-tools .ink-expand { grid-area: 2 / 3 / 3 / 5; justify-self: end; }
+}
+@container note (max-width: 360px) {
+  .ink-tools button { min-width: 30px; min-height: 32px; padding-inline: 4px; }
+  .ink-pens { gap: 0; margin-right: 0; }
+  .ink-tools .ink-guard { padding: 0 4px; }
+  .ink-actions [data-ink-ai] { padding-inline: 10px; }
+}
+@container note (max-width: 300px) {
+  .ink-tools, .ink-actions { flex-wrap: wrap; }
+  .ink-tools .ink-reset { padding-inline: 5px; }
+  .ink-switch button { padding-inline: 5px; }
+}
+
+/* 随题纸与题面同列，只有纸张本身滚动，主操作和手写工具始终留在纸外。 */
+.drill-ink {
+  container: note / inline-size;
+  min-width: 0;
+  width: 100%;
+  margin-block: 10px;
+  scroll-margin-block: 12px;
+}
+.drill-ink-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.drill-ink-head button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 13px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-2);
+  background: transparent;
+  touch-action: manipulation;
+}
+.drill-ink-head .drill-ink-toggle {
+  background: color-mix(in srgb, var(--ink-paper) 80%, var(--ink-glass));
+  border-color: color-mix(in srgb, var(--ink-2) 13%, transparent);
+}
+.drill-ink-head .drill-ink-save {
+  color: var(--accent);
+}
+.drill-ink-head button:disabled { color: var(--ink-3); }
+.drill-ink-head button:not(:disabled):hover, .drill-ink-head button[aria-expanded="true"] {
+  background: var(--ink-glass);
+  box-shadow: 0 2px 18px var(--ink-light);
+}
+.drill-ink-body {
+  display: flex;
+  flex-direction: column;
+  height: clamp(360px, 56dvh, 720px);
+  min-width: 0;
+  margin-top: 8px;
+  border-radius: 18px;
+  background: var(--ink-paper);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink-2) 10%, transparent),
+              0 5px 26px color-mix(in srgb, var(--ink-light) 46%, transparent);
+}
+.drill-ink-body:focus-within {
+  box-shadow: 0 0 0 1px var(--ink-light), 0 4px 30px var(--ink-light);
+}
+.drill-ink-body > p { padding: 20px; }
+.drill-ink-body .ink-pad { padding-inline: 12px; }
+.drill-ink-body .ink-tools { padding: 8px 0; }
+.drill-ink-body .ink-scroll {
+  flex: 1;
+  border-radius: 11px;
+  background: var(--ink-paper);
+  border-color: color-mix(in srgb, var(--ink-2) 12%, transparent);
+}
+.drill-ink-body .ink-actions { padding: 8px 0; }
+@container note (max-width: 390px) {
+  .drill-ink-head button { font-size: 12px; padding-inline: 7px; gap: 4px; }
+  .drill-ink-body .ink-pad { padding-inline: 6px; }
+  .drill-ink-body .ink-tools, .drill-ink-body .ink-actions { flex-wrap: wrap; }
+}

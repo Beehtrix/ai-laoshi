@@ -1,0 +1,74 @@
+/* 颜色按主题原子切换，两种主题使用相同的布局尺寸。 */
+
+html[data-theme='light'] {
+  color-scheme: light;
+  --bg: #FAF9F9;
+  --surface: #FFFFFF;
+  --surface-sunken: #F2F1F1;
+  --surface-hover: #ECEBEB;
+  --line: #E8E7E7;
+  --line-strong: #D4D3D3;
+  --ink: #1D1D1F;
+  --ink-2: #4F4F55;
+  --ink-3: #66666D;
+  --accent: #2B62D0;
+  --accent-soft: #E7EEFC;
+  --on-accent: #FFFFFF;
+  --mark: #FFF0B3;
+  --mark-strong: #FFDD66;
+  --mark-edge: #B88600;
+  --amber: #7A5200;
+  --weak: #B93226;
+  --weak-soft: #FCEAE7;
+  --ok: #1E7348;
+  --ok-soft: #E3F4EA;
+  --control: #85858C;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #131314;
+  --surface: #1F1F21;
+  --surface-sunken: #29292C;
+  --surface-hover: #303034;
+  --line: #333337;
+  --line-strong: #4B4B51;
+  --ink: #F3F3F5;
+  --ink-2: #BEBEC5;
+  --ink-3: #A0A0A8;
+  --accent: #8DB2FF;
+  --accent-soft: #263350;
+  --on-accent: #10141F;
+  --mark: #4B4018;
+  --mark-strong: #6C5A16;
+  --mark-edge: #E2BA3C;
+  --amber: #F2CB66;
+  --weak: #FF9C92;
+  --weak-soft: #452826;
+  --ok: #84D6A6;
+  --ok-soft: #1F3B2C;
+  --control: #8E8E97;
+  --shadow-float: 0 0 0 1px rgb(255 255 255 / 8%);
+}
+
+:root {
+  --text-delta: 0px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei UI', sans-serif;
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-card: 16px;
+  --r-input: 32px;
+  --r-panel: 28px;
+  --r-lg: 18px;
+  --r-xl: 24px;
+  --r-full: 999px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --topbar-h: 56px;
+  --panel-head-h: 56px;
+  --shadow-input: 0 0 0 1px rgb(0 0 0 / 4%), 0 1px 6px rgb(0 0 0 / 9%);
+  --shadow-float: 0 2px 8px rgb(0 0 0 / 8%), 0 16px 48px rgb(0 0 0 / 14%);
+}
+
+@media (max-height: 640px) {
+  :root { --topbar-h: 48px; }
+}

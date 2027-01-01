@@ -1,0 +1,467 @@
+{
+  "format": "pagetrace-pack",
+  "version": 2,
+  "meta": {
+    "id": "gallery-cost",
+    "title": "展陈工坊的平均成本",
+    "version": 1,
+    "license": "MIT",
+    "authors": [
+      "循页"
+    ],
+    "contributors": [],
+    "kind": "calculation",
+    "course": {
+      "school": "",
+      "code": "",
+      "textbook": "原创合成教案",
+      "assessment": "closed",
+      "term": ""
+    },
+    "audience": {
+      "target_score": 80,
+      "hours": 1
+    },
+    "syllabus": {
+      "source": "循页原创工坊练习",
+      "url": "",
+      "license": "MIT",
+      "items": [
+        {
+          "id": "a",
+          "title": "按件分摊"
+        },
+        {
+          "id": "b",
+          "title": "加权平均"
+        }
+      ]
+    }
+  },
+  "lecture": {
+    "sections": [
+      {
+        "id": "unit",
+        "title": "单批单位成本",
+        "syllabus_ref": "a",
+        "blocks": [
+          {
+            "type": "section_header",
+            "id": "a1",
+            "section": "1",
+            "title": "单批单位成本"
+          },
+          {
+            "type": "key_point",
+            "id": "a2",
+            "section": "1",
+            "text": "单位成本等于总成本除以合格件数。"
+          },
+          {
+            "type": "definition",
+            "id": "a3",
+            "section": "1",
+            "terms": [
+              {
+                "term": "合格件数",
+                "symbol": "n",
+                "gloss": "通过验收、能够实际交付的件数。"
+              }
+            ]
+          },
+          {
+            "type": "formula",
+            "id": "a4",
+            "section": "1",
+            "name": "单位成本",
+            "equations": [
+              {
+                "latex": "c=\\frac{C}{n}"
+              }
+            ],
+            "meaning": "整批费用由实际交付的每件成品分摊。"
+          },
+          {
+            "type": "example",
+            "id": "a5",
+            "section": "1",
+            "title": "展签制作",
+            "problem": "制作展签花费 96 元，12 件全部合格。每件合格品分摊多少元？",
+            "steps": [
+              {
+                "step": 1,
+                "action": "取合格数量 12 件。",
+                "reason": "这批没有报废。"
+              },
+              {
+                "step": 2,
+                "action": "96 ÷ 12 = 8",
+                "reason": "总支出均匀分摊。"
+              }
+            ],
+            "result": "8"
+          }
+        ]
+      },
+      {
+        "id": "mix",
+        "title": "跨批次合并",
+        "syllabus_ref": "b",
+        "blocks": [
+          {
+            "type": "section_header",
+            "id": "b1",
+            "section": "2",
+            "title": "跨批次合并"
+          },
+          {
+            "type": "key_point",
+            "id": "b2",
+            "section": "2",
+            "text": "合并批次时，各批总成本之和要除以各批合格件数之和。"
+          },
+          {
+            "type": "table",
+            "id": "b3",
+            "section": "2",
+            "caption": "典藏卡印制记录",
+            "headers": [
+              "批次",
+              "支出（元）",
+              "合格品（张）"
+            ],
+            "rows": [
+              [
+                "初印",
+                "30",
+                "6"
+              ],
+              [
+                "加印",
+                "70",
+                "14"
+              ]
+            ]
+          },
+          {
+            "type": "example",
+            "id": "b4",
+            "section": "2",
+            "title": "两批典藏卡",
+            "problem": "两批典藏卡共需分摊多少元，平均每张多少元？",
+            "steps": [
+              {
+                "step": 1,
+                "action": "两批共支出 100 元。",
+                "reason": "加印支出也属于总费用。"
+              },
+              {
+                "step": 2,
+                "action": "100 ÷ 20 = 5",
+                "reason": "合格品合计 20 张。"
+              }
+            ],
+            "result": "5"
+          }
+        ]
+      }
+    ]
+  },
+  "coach": {
+    "unit": {
+      "say": "讲义把分母限定为合格件数。先把交付的展签圈出来，再算每件分摊多少。",
+      "misconceptions": [
+        {
+          "wrong_idea": "把未通过验收的件数也计入分母",
+          "detect": "分母等于制作总数。",
+          "ask": "坏掉的展签也能交付吗？",
+          "mastered_when": "能按验收数量分摊全部成本。",
+          "evidence": "pending"
+        }
+      ],
+      "pass_criteria": {
+        "closed_book": true,
+        "no_hint": true,
+        "transfer": true
+      },
+      "must_know": true,
+      "prereq": [],
+      "review_days": [
+        1,
+        3,
+        7
+      ]
+    },
+    "mix": {
+      "say": "讲义里合并的是金额和件数。试着让数量多的一批在结果里占更大的份额。",
+      "misconceptions": [
+        {
+          "wrong_idea": "给每批单价相同的权重",
+          "detect": "直接取两个单价的算术平均。",
+          "ask": "多印九十张还会占一半吗？",
+          "mastered_when": "能用合并后的成本和数量算出单价。",
+          "evidence": "pending"
+        }
+      ],
+      "pass_criteria": {
+        "closed_book": true,
+        "no_hint": true,
+        "transfer": true
+      },
+      "must_know": false,
+      "prereq": [
+        "unit"
+      ],
+      "review_days": [
+        1,
+        3,
+        7
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "unit-0",
+      "section": "unit",
+      "level": 0,
+      "kind": "numeric",
+      "stem": "制作 15 块展板共花了 180 元，其中 3 块报废。每块合格展板的成本是多少元？",
+      "params": {},
+      "answers": [
+        "15"
+      ],
+      "solution": [
+        {
+          "step": "合格展板有 12 块。",
+          "why": "从制作量中扣掉报废量。"
+        },
+        {
+          "step": "180 ÷ 12 = 15",
+          "why": "报废支出仍由成品分摊。"
+        }
+      ],
+      "traps": [
+        {
+          "value": "12",
+          "wrong_idea": "把未通过验收的件数也计入分母",
+          "why": "12 元使用了制作总数。报废品不计入合格件数。"
+        }
+      ],
+      "hint": "先分清交付量和制作量。",
+      "source_quote": "单位成本等于总成本除以合格件数。",
+      "verify": [
+        "180/(15-3)"
+      ],
+      "rubric": []
+    },
+    {
+      "id": "unit-1",
+      "section": "unit",
+      "level": 1,
+      "kind": "numeric",
+      "stem": "制作 18 枚徽章花费 224 元，验收时有 2 枚不合格。合格徽章每枚成本多少元？",
+      "params": {},
+      "answers": [
+        "14"
+      ],
+      "solution": [
+        {
+          "step": "合格徽章有 16 枚。",
+          "why": "只有这些徽章可以交付。"
+        },
+        {
+          "step": "224 ÷ 16 = 14",
+          "why": "把总费用均分到这些徽章。"
+        }
+      ],
+      "traps": [],
+      "hint": "先分清交付量和制作量。",
+      "source_quote": "单位成本等于总成本除以合格件数。",
+      "verify": [
+        "224/(18-2)"
+      ],
+      "rubric": []
+    },
+    {
+      "id": "unit-2",
+      "section": "unit",
+      "level": 2,
+      "kind": "numeric",
+      "stem": "灯箱每件分摊 19 元，总成本为 285 元。实际交付了多少件？",
+      "params": {},
+      "answers": [
+        "15"
+      ],
+      "solution": [
+        {
+          "step": "列出总成本与单价的关系。",
+          "why": "单价乘交付量等于费用。"
+        },
+        {
+          "step": "285 ÷ 19 = 15",
+          "why": "用总成本反求交付量。"
+        }
+      ],
+      "traps": [],
+      "hint": "先分清交付量和制作量。",
+      "source_quote": "单位成本等于总成本除以合格件数。",
+      "verify": [
+        "285/19"
+      ],
+      "rubric": []
+    },
+    {
+      "id": "unit-3",
+      "section": "unit",
+      "level": 3,
+      "kind": "numeric",
+      "stem": "一批挂钩用料 153 元、加工费 72 元，做出 30 件，退回 5 件无法使用。每件可用挂钩的成本是多少元？",
+      "params": {},
+      "answers": [
+        "9"
+      ],
+      "solution": [
+        {
+          "step": "合并支出得到 225 元。",
+          "why": "材料和加工都要计费。"
+        },
+        {
+          "step": "225 ÷ 25 = 9",
+          "why": "只能向可用挂钩分摊。"
+        }
+      ],
+      "traps": [],
+      "hint": "先分清交付量和制作量。",
+      "source_quote": "单位成本等于总成本除以合格件数。",
+      "verify": [
+        "(153+72)/(30-5)"
+      ],
+      "rubric": []
+    },
+    {
+      "id": "mix-0",
+      "section": "mix",
+      "level": 0,
+      "kind": "multi",
+      "stem": "首批支出 60 元交付 6 件，次批支出 40 元交付 2 件。求两批总支出和平均单位成本。",
+      "params": {
+        "labels": [
+          "总支出（元）",
+          "平均成本（元）"
+        ]
+      },
+      "answers": [
+        "100",
+        "12.5"
+      ],
+      "solution": [
+        {
+          "step": "支出合计 100 元。",
+          "why": "两次支出均计入。"
+        },
+        {
+          "step": "100 ÷ 8 = 12.5",
+          "why": "全部交付了 8 件。"
+        }
+      ],
+      "traps": [
+        {
+          "value": "15",
+          "wrong_idea": "给每批单价相同的权重",
+          "why": "两批数量不等，单价不能直接平均。"
+        }
+      ],
+      "hint": "把成本和数量分别相加。",
+      "source_quote": "合并批次时，各批总成本之和要除以各批合格件数之和。",
+      "verify": [
+        "60+40",
+        "(60+40)/(6+2)"
+      ],
+      "rubric": []
+    },
+    {
+      "id": "mix-1",
+      "section": "mix",
+      "level": 1,
+      "kind": "numeric",
+      "stem": "两个批次分别花费 42 元和 54 元，分别交付 7 件和 5 件。每件平均成本多少元？",
+      "params": {},
+      "answers": [
+        "8"
+      ],
+      "solution": [
+        {
+          "step": "支出共 96 元。",
+          "why": "按总额合并。"
+        },
+        {
+          "step": "96 ÷ 12 = 8",
+          "why": "两批合计交付 12 件。"
+        }
+      ],
+      "traps": [],
+      "hint": "把成本和数量分别相加。",
+      "source_quote": "合并批次时，各批总成本之和要除以各批合格件数之和。",
+      "verify": [
+        "(42+54)/(7+5)"
+      ],
+      "rubric": []
+    },
+    {
+      "id": "mix-2",
+      "section": "mix",
+      "level": 2,
+      "kind": "numeric",
+      "stem": "合并后每件成本 11 元，共交付 18 件。首批支出 86 元。求第二批成本。",
+      "params": {},
+      "answers": [
+        "112"
+      ],
+      "solution": [
+        {
+          "step": "合计支出 198 元。",
+          "why": "由平均成本反推总额。"
+        },
+        {
+          "step": "198 - 86 = 112",
+          "why": "减去首批的已知支出。"
+        }
+      ],
+      "traps": [],
+      "hint": "把成本和数量分别相加。",
+      "source_quote": "合并批次时，各批总成本之和要除以各批合格件数之和。",
+      "verify": [
+        "11*18-86"
+      ],
+      "rubric": []
+    },
+    {
+      "id": "mix-3",
+      "section": "mix",
+      "level": 3,
+      "kind": "numeric",
+      "stem": "两批木牌各做了 12 件，总费用 176 元。第一批报废 2 件，其余全部合格。平均每件成本多少元？",
+      "params": {},
+      "answers": [
+        "8"
+      ],
+      "solution": [
+        {
+          "step": "两批合格品共 22 件。",
+          "why": "从总产量扣除损失。"
+        },
+        {
+          "step": "176 ÷ 22 = 8",
+          "why": "费用按实际交付量分摊。"
+        }
+      ],
+      "traps": [],
+      "hint": "把成本和数量分别相加。",
+      "source_quote": "合并批次时，各批总成本之和要除以各批合格件数之和。",
+      "verify": [
+        "176/(12*2-2)"
+      ],
+      "rubric": []
+    }
+  ]
+}

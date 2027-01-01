@@ -1,0 +1,44 @@
+{
+  "name": "ai-laoshi",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "imports": {
+    "#study-bank": "./src/lib/bank.ts"
+  },
+  "description": "循页 · 用自己的资料读懂一道题，换一道也会做",
+  "scripts": {
+    "dev": "node scripts/build-ptpacks.mjs && vite",
+    "typecheck": "tsc -b",
+    "build": "tsc -b && node scripts/build-ptpacks.mjs && vite build",
+    "preview": "vite preview",
+    "validate-pack": "node scripts/build-ptpacks.mjs --validate",
+    "convert": "node scripts/ptpack2.mjs",
+    "test": "node --test tests/public/*.test.mjs",
+    "check:contrast": "node tests/check-contrast.mjs",
+    "test:browser": "node tests/public/browser.mjs && node tests/public/browser.mjs --sub && node tests/public/browser.mjs --equivalence",
+    "verify": "npm run build && npm test && npm run test:browser && npm run test:reflection",
+    "test:reflection": "node tests/public/browser.mjs --reflect"
+  },
+  "dependencies": {
+    "@codemirror/commands": "6.11.2",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.44.5",
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "jszip": "3.10.1",
+    "katex": "0.16.47",
+    "pdfjs-dist": "4.10.38",
+    "perfect-freehand": "1.2.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.5",
+    "@types/react": "18.3.28",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.7.3",
+    "vite": "6.4.6",
+    "playwright-core": "1.66.1"
+  }
+}

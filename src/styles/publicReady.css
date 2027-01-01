@@ -1,0 +1,267 @@
+.invite-entry {
+  color: var(--accent);
+  min-height: 24px;
+  font-weight: 500;
+}
+.invite-entry:hover { text-decoration: underline; }
+
+.course-access-notice {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  border-inline-start: 3px solid var(--accent);
+}
+.course-access-notice span { flex: 1 1 260px; }
+.course-access-notice strong { display: block; color: var(--ink); font-size: 15px; }
+.course-access-notice button { min-height: 44px; }
+
+.public-dialog, .tour-card {
+  position: fixed;
+  background: var(--surface);
+  color: var(--ink);
+  border: 0;
+  border-radius: var(--r-lg);
+  padding: 20px;
+  width: min(460px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  box-shadow: var(--shadow-float);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.public-dialog { margin: auto; }
+.public-dialog::backdrop { background: color-mix(in srgb, var(--bg) 76%, transparent); }
+.public-dialog h2, .tour-card h2 {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+.public-dialog ul { padding-left: 20px; margin: 16px 0; list-style: disc; }
+.public-dialog li + li { margin-top: 8px; }
+.public-dialog li, .public-dialog p, .tour-card p { color: var(--ink-2); }
+.public-dialog input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 16px 0 4px;
+  color: var(--ink);
+  background: var(--surface-sunken);
+  border: 1px solid var(--ink-3);
+  border-radius: var(--r-md);
+  font-size: 16px;
+}
+.public-dialog input::placeholder { color: var(--ink-2); opacity: 1; }
+.guide-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+.guide-actions .btn { min-height: 38px; }
+.tour-card {
+  z-index: 52;
+  width: min(384px, calc(100vw - 32px));
+  padding: 16px;
+  max-height: calc(100dvh - 96px);
+}
+.tour-card h2 { margin-bottom: 8px; }
+.tour-card .guide-actions { margin-top: 14px; }
+.tour-card h2 span { color: var(--accent); margin-right: 6px; font-size: 15px; }
+.tour-card .guide-actions > :first-child { margin-right: auto; }
+.tour-anchor {
+  position: fixed;
+  z-index: 51;
+  pointer-events: none;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .public-dialog { padding: 16px; }
+  .guide-actions .btn { min-height: 44px; }
+}
+
+.top-actions .top-btn[data-settings] { padding: 0; }
+.settings[open] { display: grid; grid-template-columns: 176px minmax(0,1fr); width: 720px; height: 520px; padding: 0; }
+.settings nav { padding: 24px 8px; border-right: 1px solid var(--line); overflow: auto; }
+.settings nav h2 { padding-left: 12px; }
+.settings nav button { width: 100%; text-align: left; padding: 8px 12px; min-height: 40px; border-radius: var(--r-md); color: var(--ink-2); }
+.settings nav button:is(:hover,[aria-current]) { background: var(--surface-hover); color: var(--ink); }
+.settings section { padding: 24px 28px; overflow: auto; }
+.settings [data-settings-close] { position: absolute; right: 12px; top: 12px; font-size: 22px; }
+.settings h2 { margin-bottom: 18px; }
+.settings h3 { font-size: 15px; font-weight: 500; margin: 20px 0 8px; }
+.settings p { margin: 14px 0; }
+.setting-segments { padding: 4px; min-height: 44px; display: flex; border-radius: var(--r-md); background: var(--surface-sunken); }
+.setting-segments button { text-align: center; flex: 1; padding: 4px; min-width: 0; border-radius: var(--r-sm); color: var(--ink-2); }
+.setting-segments [aria-pressed=true] { background: var(--surface); color: var(--ink); outline: 1px solid var(--line-strong); outline-offset: -1px; }
+.setting-segments button:focus-visible { outline: 2px solid var(--accent); }
+.setting-example { margin: 20px 0; padding: 18px; background: var(--bg); border-radius: var(--r-md); }
+.setting-example div { margin-top: 12px; color: var(--ink-2); padding-left: 12px; border-left: 2px solid var(--ink-3); }
+.settings label { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.settings label input { width: 18px; height: 18px; accent-color: var(--ink); }
+.setting-key { display: flex; justify-content: space-between; align-items: center; min-height: 32px; }
+@media (min-width:601px) and (max-width:869px) {
+  .settings[open] { width: calc(100vw - 32px); grid-template-columns: 144px minmax(0,1fr); }
+}
+@media (max-width:600px) {
+  .settings[open] { width: 100vw; height: 100dvh; max-width: none; max-height: none; grid-template-columns: 1fr; border-radius: 0; }
+  .settings section { padding: 16px; }
+  .settings nav button, .setting-key { min-height: 56px; }
+  .settings section h2 { margin-top: 16px; }
+  .setting-segments button { min-height: 44px; }
+}
+
+/* 进度入口独立于搜索、设置、更多，三键和标签栏继续按各自可用宽度布局。 */
+.top-tools { display:flex; align-items:center; flex:none; margin-left:auto; gap:8px; }
+.onboarding-ring {
+  display:flex; align-items:center; gap:6px; min-width:44px; height:44px; padding:0 8px;
+  border-radius:var(--r-full); color:var(--ink-2); font-size:13px; font-variant-numeric:tabular-nums;
+}
+.onboarding-ring[aria-expanded="true"], .onboarding-ring:hover { background:var(--surface-sunken); color:var(--ink); }
+.onboarding-card, .onboarding-finish {
+  position:fixed; top:calc(var(--topbar-h) + 6px + env(safe-area-inset-top,0px)); right:12px; z-index:90;
+  width:min(368px, calc(100vw - 24px)); max-height:calc(100dvh - var(--topbar-h) - 24px);
+  overflow:auto; overscroll-behavior:contain; padding:16px; color:var(--ink); font-size:14px;
+}
+.onboarding-card header, .onboarding-card footer, .onboarding-finish { display:flex; align-items:center; gap:10px; justify-content:space-between; }
+.onboarding-card header { padding:2px 6px 12px; }
+.onboarding-card h2 { font-size:17px; font-weight:600; }
+.onboarding-card header span { color:var(--accent); font-variant-numeric:tabular-nums; }
+.onboarding-card ol { list-style:none; margin:0; padding:0; }
+.onboarding-card li button {
+  display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; padding:10px 6px;
+  border-radius:var(--r-md); line-height:1.5; color:var(--ink);
+}
+.onboarding-card li button:enabled:hover { background:var(--surface-sunken); }
+.onboarding-card li button:disabled { color:var(--ink-2); cursor:default; opacity:1; }
+.step-number {
+  width:24px; height:24px; display:grid; place-items:center; flex:none; border-radius:50%;
+  color:var(--accent); background:var(--accent-soft); font-size:13px;
+}
+:disabled > .step-number { color:var(--ok); background:var(--ok-soft); }
+.onboarding-card strong, .onboarding-finish strong { font-weight:600; }
+.step-hint, .onboarding-finish p { display:block; color:var(--ink-2); font-size:13px; margin-top:3px; line-height:1.55; }
+.onboarding-card footer { border-top:1px solid var(--line); margin-top:10px; padding:10px 4px 0; }
+.onboarding-card footer .btn-link { color:var(--ink-2); font-size:13px; }
+.onboarding-finish .btn { flex:none; }
+.app [data-onboarding-target] { outline:2px solid var(--accent); outline-offset:-2px; }
+.app:has(.tour-card, .gt-coachmark) .onboarding { visibility:hidden; }
+.onboarding-ring-prefix { display:none; }
+@media (min-width:1150px) {
+  .onboarding-ring-prefix { display:inline; }
+}
+.onboarding-tour-entry {
+  display:flex; align-items:center; justify-content:space-between; width:100%; min-height:36px;
+  margin:0 0 8px; padding:6px 10px; border-radius:var(--r-md);
+  background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:600;
+}
+.onboarding-tour-entry:hover { filter:brightness(0.97); }
+.guide-legacy-links { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+
+/* ============ V2.6.1 统一 30 秒懒人带逛（Guided Tour，零遮罩非阻塞） ============ */
+.gt-home-row { margin:2px 0 0; }
+.gt-home-trigger {
+  font-size:13px; color:var(--ink-2); min-height:36px; padding:0 10px; border-radius:var(--r-full);
+}
+.gt-home-trigger:hover { color:var(--accent); background:var(--accent-soft); }
+
+.gt-spotlight {
+  position:fixed; z-index:51; pointer-events:none; border-radius:var(--r-md);
+  outline:2px solid var(--accent); outline-offset:3px;
+  box-shadow:0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent);
+  transition:top 180ms var(--ease), left 180ms var(--ease), width 180ms var(--ease), height 180ms var(--ease);
+  animation:gt-pulse 2.2s ease-in-out infinite;
+}
+.gt-spotlight[hidden] { display:none; }
+
+@keyframes gt-pulse {
+  0%, 100% { box-shadow:0 0 0 5px color-mix(in srgb, var(--accent) 16%, transparent); }
+  50% { box-shadow:0 0 0 9px color-mix(in srgb, var(--accent) 10%, transparent); }
+}
+
+.gt-coachmark {
+  position:fixed; z-index:52; pointer-events:auto;
+  width:min(336px, calc(100vw - 24px));
+  padding:16px 16px 14px; border-radius:var(--r-lg);
+  background:var(--surface); color:var(--ink);
+  border:1px solid var(--line-strong); box-shadow:var(--shadow-float);
+  display:grid; gap:10px;
+  transition:top 180ms var(--ease), left 180ms var(--ease);
+}
+.gt-coachmark[hidden] { display:none; }
+.gt-head { display:flex; align-items:center; gap:8px; min-width:0; }
+.gt-step-pill {
+  flex:none; padding:2px 8px; border-radius:var(--r-full);
+  background:var(--accent-soft); color:var(--accent);
+  font-size:12px; font-weight:600; font-family:var(--font-mono); font-variant-numeric:tabular-nums;
+}
+.gt-title {
+  margin:0; font-size:16px; font-weight:600; line-height:1.35; color:var(--ink);
+}
+.gt-body {
+  margin:0; font-size:14px; line-height:1.55; color:var(--ink-2);
+}
+.gt-fallback-hint {
+  margin:0; font-size:12px; line-height:1.45; color:var(--ink-2);
+  padding:6px 10px; border-radius:var(--r-sm); background:var(--surface-sunken);
+}
+.gt-actions { display:flex; align-items:center; gap:6px; padding-top:2px; }
+.gt-skip {
+  margin-right:auto; min-height:36px; padding:0 10px; border-radius:var(--r-sm);
+  font-size:13px; color:var(--ink-2);
+}
+.gt-skip:hover { background:var(--surface-hover); color:var(--ink); }
+.gt-prev {
+  min-height:36px; padding:0 12px; border-radius:var(--r-full);
+  font-size:13px; color:var(--ink-2); border:1px solid var(--line-strong); background:var(--surface);
+}
+.gt-prev:hover { background:var(--surface-hover); color:var(--ink); }
+.gt-next {
+  min-height:36px; padding:0 14px; border-radius:var(--r-full);
+  background:var(--accent); color:var(--on-accent);
+  font-size:13px; font-weight:600;
+}
+.gt-next:hover { filter:brightness(0.95); }
+
+.gt-arrow {
+  position:absolute; width:12px; height:12px; background:var(--surface);
+  border-left:1px solid var(--line-strong); border-top:1px solid var(--line-strong);
+  transform:rotate(45deg); pointer-events:none;
+}
+.gt-coachmark[data-place="bottom"] .gt-arrow { top:-7px; left:var(--gt-arrow-x, 50%); margin-left:-6px; }
+.gt-coachmark[data-place="top"] .gt-arrow { bottom:-7px; left:var(--gt-arrow-x, 50%); margin-left:-6px; transform:rotate(225deg); }
+.gt-coachmark[data-place="right"] .gt-arrow { left:-7px; top:var(--gt-arrow-y, 50%); margin-top:-6px; transform:rotate(-45deg); }
+.gt-coachmark[data-place="left"] .gt-arrow { right:-7px; top:var(--gt-arrow-y, 50%); margin-top:-6px; transform:rotate(135deg); }
+.gt-coachmark[data-place="dock"] .gt-arrow { display:none; }
+
+@media (prefers-reduced-motion:reduce) {
+  .gt-spotlight { animation:none; transition:none; }
+  .gt-coachmark { transition:none; }
+}
+@media (max-width:869px), (pointer:coarse) {
+  .onboarding-card footer button, .onboarding-finish button, .onboarding-tour-entry { min-height:44px; min-width:44px; }
+  .gt-skip, .gt-prev, .gt-next, .gt-home-trigger { min-height:44px; min-width:44px; }
+}
+@media (max-width:600px) {
+  .gt-coachmark { width:calc(100vw - 24px); padding:14px; }
+  .guide-legacy-links .btn { min-height:44px; }
+  .top-tools { gap:2px; }
+  .onboarding-ring { padding-inline:6px; }
+  .onboarding-card { padding:12px; }
+}
+/* 390px 页面放大到 200% 时，圆环借用页签行右侧的 48px。首页和三个操作均留在原位。 */
+@media (max-width:270px) {
+  .app .topbar .top-tools { display:contents; }
+  .app .topbar .top-actions { gap:2px; }
+  .app .onboarding { position:absolute; top:100%; right:4px; z-index:20; }
+  .app:has(.onboarding) .tabbar-row { padding-right:48px; }
+  .app .onboarding-ring { flex-direction:column; justify-content:center; width:44px; gap:0; line-height:15px; padding:0; }
+  .app .onboarding-card, .app .onboarding-finish {
+    top:calc(var(--topbar-h) + 48px + env(safe-area-inset-top,0px)); max-height:calc(100dvh - var(--topbar-h) - 60px);
+    width:calc(100vw - 12px); right:6px; padding:8px;
+  }
+  .onboarding-card header, .onboarding-card footer, .onboarding-finish { flex-wrap:wrap; }
+}

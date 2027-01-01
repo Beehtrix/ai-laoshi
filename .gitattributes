@@ -1,0 +1,7 @@
+# 目录里记着文件哈希，换行符一变就对不上
+public/packs/** -text
+content/packs-v27/** -text
+content/packs-rev2/** -text
+# 样式与组件的跨行契约检查在各平台使用相同换行
+src/**/*.css text eol=lf
+src/**/*.tsx text eol=lf

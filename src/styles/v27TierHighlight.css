@@ -1,0 +1,98 @@
+/* 与 CustomPacePanel 共用站内主题令牌。紧凑布局由组件宽度决定。 */
+.xunye-tier {
+  container-type: inline-size;
+  min-width: 0;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.xunye-tier-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 8px;
+  flex-wrap: nowrap;
+  margin-block-end: 8px;
+  line-height: 1.5;
+}
+.xunye-tier-heading strong { font-size: 15px; font-weight: 600; }
+.xunye-tier-heading span { color: var(--ink-2); font-size: 13px; }
+.xunye-tier-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-radius: var(--r-full);
+  background: var(--surface-sunken);
+  padding: 4px;
+  gap: 3px;
+}
+.xunye-tier-options label {
+  position: relative;
+  cursor: pointer;
+  min-width: 0;
+}
+.xunye-tier-options input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.xunye-tier-options label > span {
+  display: block;
+  text-align: center;
+  border-radius: var(--r-full);
+  padding: 10px 1px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ink);
+}
+.xunye-tier-options label:hover > span { background: var(--surface-hover); }
+.xunye-tier-options input:checked + span {
+  color: var(--on-accent);
+  background: var(--accent);
+  font-weight: 600;
+}
+.xunye-tier-options input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .xunye-tier-options label > span { min-height: 44px; align-content: center; }
+}
+
+[data-xunye-hl-surface] { display: contents; }
+mark.xunye-hl {
+  background: #fff16a;
+  color: #272917;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  cursor: pointer;
+  user-select: text;
+}
+mark.xunye-hl:hover { text-decoration: underline; text-underline-offset: 0.16em; }
+mark.xunye-hl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 由主版面统一处理行内公式与句末标点的换行和基线。 */
+mark.xunye-hl:has(> .math-unit) { text-decoration: none; }
+mark.xunye-hl:has(> .math-display) { display: block; }
+mark.xunye-hl > .math-unit { color: inherit; }
+
+button.xunye-hl-action {
+  color: var(--ink);
+  white-space: nowrap;
+  text-decoration: underline 3px var(--mark-strong);
+  text-underline-offset: 4px;
+}
+.selection-bar:has(.xunye-hl-action) { flex-wrap: nowrap; }
+.selection-bar:has(.xunye-hl-action) > button { white-space: nowrap; }
+@media (max-width: 374px) {
+  .selection-bar:has(.xunye-hl-action) > button { padding-inline: 3px; font-size: 13px; }
+}
+.xunye-local-error { color: var(--weak); font-size: 13px; line-height: 1.5; }
+.xunye-local-error:empty { display: none; }
+.selection-bar > .xunye-local-error { flex-basis: 100%; padding: 4px 8px; }
+@media (forced-colors: active) {
+  .xunye-tier-options input:checked + span { outline: 2px solid Highlight; }
+  mark.xunye-hl { text-decoration: underline double; }
+}
