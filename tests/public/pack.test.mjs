@@ -91,6 +91,13 @@ for(const [caseName,change] of [
  const copy=structuredClone(raw);change(copy)
  assert.throws(()=>ptpack2(copy))
 })
+test('同一空内仅空白位置不同的文字陷阱仍然允许',()=>{
+ const copy=structuredClone(raw)
+ const q=copy.items.find(q=>q.kind==='single'&&q.traps.length>0)
+ q.traps[0].value='SELECT a b'
+ q.traps.push({value:'SELECT ab',wrong_idea:q.traps[0].wrong_idea,why:q.traps[0].why})
+ assert.doesNotThrow(()=>validatePack(copy))
+})
 test('数值验算拒绝非白名单表达式',()=>{
  assert.equal(verifyNumber('2+3*4',{},'14'),true)
  assert.equal(verifyNumber('Math.random()',{},'0'),false)

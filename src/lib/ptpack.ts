@@ -212,7 +212,7 @@ export function validatePack(input:unknown):PTPack {
         fields(trap,'value wrong_idea why slot','traps');
         requireThat(string(trap.why)&&c.misconceptions.some(m=>m.wrong_idea===trap.wrong_idea),'错因无法关联导师');
         trap.value=String(trap.value);
-        const key=(trap.slot??0)+'\u0000'+eq(trap.value);
+        const key=(trap.slot??0)+'\u0000'+trap.value.normalize('NFKC').trim();
         requireThat(!trapKeys.has(key),'同一题同一空的错因陷阱重复');
         trapKeys.add(key);
       }
