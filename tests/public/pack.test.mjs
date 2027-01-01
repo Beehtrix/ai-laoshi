@@ -84,6 +84,9 @@ for(const [caseName,change] of [
   ['无效讲义引用',p=>p.items[0].source_quote='[unknown] 无此来源'],
   ['无授权内容',p=>p.meta.syllabus.source='付费题库'],
   ['过宽授权',p=>p.coach['sec-1-1'].pass_criteria.no_hint=false],
+  ['重复错因陷阱',p=>{const q=p.items.find(q=>q.traps.length>0);q.traps.push({...q.traps[0]})}],
+  ['等价填空答案',p=>{const q=p.items.find(q=>q.kind==='cloze');q.answers.push(' '+q.answers[0]+' ')}],
+  ['母题缺错因陷阱',p=>{const q=p.items.find(q=>q.level===0&&q.kind!=='open');q.traps=[]}],
 ])test('拦截 '+caseName,()=>{
  const copy=structuredClone(raw);change(copy)
  assert.throws(()=>ptpack2(copy))

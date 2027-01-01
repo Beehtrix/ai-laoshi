@@ -1,5 +1,6 @@
 import {revisionIdForText} from './sourceAnchor.ts';
 import {numberValue} from './numeric.ts';
+import {normalizeCloze} from './cloze.ts';
 import type {Drill} from './drill.ts';
 
 function expressions(value:unknown):string[]{
@@ -206,10 +207,23 @@ export function validatePack(input:unknown):PTPack {
         fields(st,'step why','solution');
         requireThat(string(st.step)&&string(st.why),'题解步骤不完整')
       }
+      const trapKeys=new Set<string>();
       for(const trap of q.traps){
         fields(trap,'value wrong_idea why slot','traps');
         requireThat(string(trap.why)&&c.misconceptions.some(m=>m.wrong_idea===trap.wrong_idea),'错因无法关联导师');
-        trap.value=String(trap.value)
+        trap.value=String(trap.value);
+        const key=(trap.slot??0)+'\u0000'+eq(trap.value);
+        requireThat(!trapKeys.has(key),'同一题同一空的错因陷阱重复');
+        trapKeys.add(key);
+      }
+      if(q.level===0&&q.kind!=='open')requireThat(q.traps.length>0,'母题至少需要一条错因陷阱');
+      if(q.kind==='cloze'){
+        const seen=new Set<string>();
+        for(const ans of q.answers){
+          const norm=normalizeCloze(ans);
+          requireThat(!seen.has(norm),'填空题存在归一化后重复的答案');
+          seen.add(norm);
+        }
       }
       if(q.kind==='numeric'||q.kind==='multi'&&q.answers.every(v=>numberValue(v)))
         requireThat(q.answers.length===q.verify.length,'每个数值格必须有且只有一个验算式')
